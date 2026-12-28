@@ -10,7 +10,7 @@
   --white: #ffffff;
   --peach: #fdf0e0;
   --text: #000000;
-  --text-muted: rgba(0, 0, 0, 0.5);
+  --text-muted: rgba(0, 0, 0, 0.62); /* 0.5 failed WCAG contrast on #f5f5f5 */
   --text-faint: rgba(0, 0, 0, 0.3);
   --text-soft: rgba(0, 0, 0, 0.7);
   --border-light: rgba(0, 0, 0, 0.1);
@@ -124,6 +124,22 @@ button {
   text-align: center;
 }
 
+.h1,
+.h2,
+.subheading {
+  text-wrap: balance; /* replaces hard <br> line breaks */
+}
+
+/* subheadings that used to break with <br>: keep them to two balanced lines */
+.hero__text .subheading,
+.testimonials__head .subheading,
+.pricing__subtext,
+.faq__head .subheading {
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .h1 {
   font-size: 65px;
   font-weight: 500;
@@ -151,6 +167,7 @@ button {
 
 /* ----- Buttons ----- */
 .btn {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -554,8 +571,10 @@ button {
 }
 
 .platforms__heading {
+  flex: 1;
+  min-width: 0;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
   margin: 0;
 }
 
@@ -1469,6 +1488,96 @@ svg {
 }
 
 /* ---------- Tablet (≤1024px) ---------- */
+/* ----- Curriculum accordion (native <details>) ----- */
+.curr {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.curr__item {
+  width: 100%;
+  padding: 20px 32px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+.curr__item[open] {
+  border-color: transparent;
+  box-shadow: var(--shadow-btn);
+}
+.curr__item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+.curr__item summary::-webkit-details-marker {
+  display: none;
+}
+.curr__item summary:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.curr__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-transform: capitalize;
+  line-height: 1.2;
+}
+.curr__text strong {
+  font-size: 20px;
+  font-weight: 500;
+}
+.curr__text small {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+.curr__toggle {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  padding: 11px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-pill);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.curr__item[open] .curr__toggle {
+  background: var(--orange);
+  border-color: transparent;
+  box-shadow: var(--shadow-btn), 0px 2px 0px rgba(0, 0, 0, 0.25) inset;
+}
+.curr__minus,
+.curr__item[open] .curr__plus {
+  display: none;
+}
+.curr__item[open] .curr__minus {
+  display: block;
+}
+.curr__item ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-medium);
+  list-style: disc;
+}
+.curr__item li {
+  margin-left: 24px;
+  font-size: 16px;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
 @media (max-width: 1024px) {
   :root {
     --side-pad: 40px;
@@ -1592,12 +1701,18 @@ svg {
   .nav-links {
     display: none;
   }
-  /* mobile: show the Join Now button instead of the hamburger */
+  /* mobile: Join Now button + hamburger side by side */
   .navbar__cta {
     display: inline-flex;
+    margin-left: auto;
+    height: 34px;
+    padding: 6px 14px;
   }
   .navbar__burger {
-    display: none;
+    display: flex;
+    width: 34px;
+    height: 34px;
+    margin-left: 10px;
   }
   .mobile-menu {
     display: none;
@@ -1909,35 +2024,35 @@ svg {
     padding: 14px 16px;
     font-size: 12px;
   }
-  /* curriculum modules (JS-rendered inline styles) */
-  #modules-container {
-    gap: 20px !important;
+  /* curriculum modules */
+  .curr {
+    gap: 20px;
   }
-  .pm-card {
-    padding: 20px !important;
+  .curr__item {
+    padding: 20px;
   }
-  .pm-title {
-    font-size: 14px !important;
+  .curr__text strong {
+    font-size: 14px;
   }
-  .pm-label {
-    font-size: 12px !important;
+  .curr__text small {
+    font-size: 12px;
   }
-  .pm-toggle {
-    width: 30px !important;
-    height: 30px !important;
-    padding: 8px !important;
+  .curr__toggle {
+    width: 30px;
+    height: 30px;
+    padding: 8px;
   }
-  .pm-toggle svg {
+  .curr__toggle svg {
     width: 14px;
     height: 14px;
   }
-  .pm-bullet {
-    font-size: 12px !important;
-    margin-left: 18px !important;
+  .curr__item li {
+    font-size: 12px;
+    margin-left: 18px;
   }
-  .pm-divider,
-  .pm-bullets {
-    margin-top: 20px !important;
+  .curr__item ul {
+    margin-top: 20px;
+    padding-top: 20px;
   }
 
   /* faq — smaller */

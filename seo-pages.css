@@ -1,0 +1,55 @@
+/* Styles for the new SEO pages. Loads after styles.css and uses its colour variables. */
+.seo-body { display: block; background: var(--bg, #f5f5f5); color: #000; font-family: "Plus Jakarta Sans", sans-serif; margin: 0; }
+.seo-header { max-width: 1100px; margin: 16px auto 0; padding: 10px 20px; box-sizing: border-box; width: calc(100% - 32px); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border-radius: 62px; box-shadow: 0 11px 13px -5px rgba(0,0,0,.1); }
+.seo-header img { display: block; width: 88px; height: auto; }
+.seo-header nav { display: flex; gap: 28px; }
+.seo-header nav a { color: #000; text-decoration: none; font-size: 15px; }
+.seo-body .btn { text-decoration: none; }
+/* white on #f7941d fails contrast, so these pages use dark text on orange */
+.seo-body .btn-primary { color: #000; }
+.seo-main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; font-size: 17px; line-height: 1.65; }
+.seo-main h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 600; margin: 12px 0 16px; text-wrap: balance; }
+.seo-main h2 { font-size: 26px; line-height: 1.25; font-weight: 600; margin: 44px 0 12px; }
+.seo-main h3 { font-size: 19px; font-weight: 600; margin: 26px 0 6px; }
+.seo-main p, .seo-main ul, .seo-main ol { margin: 0 0 16px; }
+.seo-main ul, .seo-main ol { padding-left: 24px; }
+.seo-main ul { list-style: disc; } .seo-main ol { list-style: decimal; }
+.seo-main li { margin-bottom: 8px; }
+.seo-main p a:not(.btn), .seo-main li a, .seo-main td a { color: #8a4b00; text-decoration: underline; text-underline-offset: 3px; }
+.seo-main :focus-visible, .seo-header :focus-visible, .seo-footer :focus-visible { outline: 3px solid #8a4b00; outline-offset: 3px; }
+.seo-lead { font-size: 19px; color: rgba(0,0,0,.72); }
+.seo-meta, .seo-crumbs { font-size: 14px; color: rgba(0,0,0,.62); }
+.seo-crumbs a { color: inherit; }
+.seo-main table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; margin: 0 0 20px; font-size: 16px; }
+.seo-main th, .seo-main td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid rgba(0,0,0,.08); }
+.seo-main tr:last-child th, .seo-main tr:last-child td { border-bottom: 0; }
+.seo-formula, .seo-note { background: var(--peach, #fdf0e0); border-radius: 14px; padding: 16px 18px; }
+.seo-formula { font-weight: 600; }
+.seo-note { margin-top: 40px !important; font-size: 15px; }
+.seo-cta { background: #fff; border-radius: 20px; padding: 28px; margin-top: 40px; box-shadow: 0 11px 13px -5px rgba(0,0,0,.1); }
+.seo-cta h2 { margin-top: 0; }
+.seo-cta p:last-child { margin-bottom: 0; }
+.seo-main .seo-cards { list-style: none; padding: 0; }
+.seo-cards li { background: #fff; border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+.seo-cards h2 { margin: 0 0 6px; font-size: 21px; }
+.seo-cards p { margin: 0; }
+.seo-mod { background: #fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+.seo-mod summary { cursor: pointer; }
+.seo-mod summary span { display: inline-flex; flex-direction: column; vertical-align: top; }
+.seo-mod small { color: rgba(0,0,0,.62); font-size: 14px; }
+.seo-mod ul { margin: 12px 0 4px; }
+.seo-footer { background: #fff; padding: 28px 20px; font-size: 14px; }
+.seo-footer__in { max-width: 1100px; margin: 0 auto; }
+.seo-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+.seo-footer a { color: #000; }
+.seo-footer p { margin: 0; color: rgba(0,0,0,.62); }
+@media (max-width: 640px) {
+  .seo-header { gap: 10px; padding: 10px 14px; }
+  .seo-header nav { gap: 14px; }
+  .seo-header nav a { font-size: 14px; }
+  .seo-header > .btn { display: none; }
+  .seo-main { padding-top: 28px; font-size: 16px; }
+  .seo-main th, .seo-main td { padding: 10px; }
+  .seo-main table { font-size: 14px; }
+  .seo-main th, .seo-main td { overflow-wrap: anywhere; }
+}
